@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173d2c">
+  <meta name="description" content="Lista de sugestões de presentes do Amigo Secreto de Natal da Família Águia.">
+  <title>Amigo Secreto de Natal | Família Águia</title>
+  <style>
+    :root {
+      --green-950: #102e22;
+      --green-900: #173d2c;
+      --green-800: #20543a;
+      --green-100: #e8eee5;
+      --red-900: #8f161b;
+      --red-800: #a51f25;
+      --red-100: #f6e8e4;
+      --gold: #c9a35f;
+      --cream: #fbf8f0;
+      --paper: #fffdf8;
+      --ink: #242722;
+      --muted: #72766d;
+      --line: #e7dfd2;
+      --shadow: 0 14px 38px rgba(42, 40, 29, .10);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 10% 4%, rgba(201,163,95,.12), transparent 28rem),
+        radial-gradient(ellipse at 95% 28%, rgba(32,84,58,.07), transparent 30rem),
+        var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #c9a35f; outline-offset: 2px; }
+    button { cursor: pointer; }
+
+    .page-shell { max-width: 1440px; margin: 0 auto; padding: 28px 28px 36px; }
+
+    .hero {
+      min-height: 250px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 46px 26px 40px;
+      border: 1px solid rgba(201,163,95,.48);
+      border-radius: 26px;
+      color: #fffaf0;
+      text-align: center;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(255,255,255,.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 85% 72%, rgba(255,255,255,.11) 0 2px, transparent 3px),
+        radial-gradient(ellipse at 50% 120%, rgba(165,31,37,.55), transparent 60%),
+        linear-gradient(118deg, #0e2b20 0%, #1a4a33 52%, #0e2b20 100%);
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border: 1px solid rgba(201,163,95,.25);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .hero::before { left: -145px; top: -150px; box-shadow: 0 0 0 18px rgba(201,163,95,.04), 0 0 0 38px rgba(201,163,95,.035); }
+    .hero::after { right: -140px; bottom: -170px; box-shadow: 0 0 0 18px rgba(201,163,95,.04), 0 0 0 38px rgba(201,163,95,.035); }
+    .lights {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 2;
+      display: flex; justify-content: space-between; padding: 0 16px;
+      pointer-events: none;
+    }
+    .lights::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+      background: rgba(0,0,0,.45);
+    }
+    .lights i {
+      --c: #ff4a4a;
+      display: block; width: 10px; height: 16px; margin-top: 2px;
+      border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+      background: var(--c); box-shadow: 0 0 12px 3px var(--c);
+      animation: twinkle 1.9s ease-in-out infinite;
+    }
+    .lights i:nth-child(odd) { margin-top: 7px; }
+    .lights i:nth-child(4n+1) { --c: #ff4a4a; }
+    .lights i:nth-child(4n+2) { --c: #ffd75e; }
+    .lights i:nth-child(4n+3) { --c: #5fe08a; }
+    .lights i:nth-child(4n+4) { --c: #6ec6ff; }
+    .lights i:nth-child(3n) { animation-delay: .5s; }
+    .lights i:nth-child(3n+1) { animation-delay: 1s; }
+    @keyframes twinkle { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+    .snow { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+    .snow span {
+      position: absolute; top: -14px; color: #fff; opacity: .8; line-height: 1;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(14px, 140px) rotate(120deg); }
+      100% { transform: translate(-8px, 300px) rotate(240deg); }
+    }
+    .hero-tree { position: absolute; bottom: 20px; z-index: 2; font-size: 46px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+    .hero-tree.left { left: 28px; }
+    .hero-tree.right { right: 28px; }
+    .candy-strip {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 8px; z-index: 2;
+      background: repeating-linear-gradient(-45deg, #b3161d 0 10px, #fffaf0 10px 20px);
+    }
+    .hero-content { position: relative; z-index: 3; max-width: 760px; }
+    h1 {
+      margin: 0;
+      color: #fffaf0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.3vw, 56px);
+      font-weight: 600;
+      letter-spacing: -.035em;
+      line-height: 1.08;
+    }
+    h1 span { display: block; color: #d5b36c; font-style: italic; }
+    .hero-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin: 16px auto 10px;
+      color: #d5b36c;
+      font-size: 19px;
+    }
+    .hero-rule::before, .hero-rule::after { content: ""; width: 74px; height: 1px; background: rgba(213,179,108,.7); }
+    .hero-subtitle { margin: 0; color: #f6f0e2; font-size: 15px; }
+    .search-box { display: block; }
+
+    .intro-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin: 26px 2px 17px;
+    }
+    .intro-copy h2 { margin: 0; font-size: 19px; color: var(--green-950); }
+    .intro-copy p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .participant-count {
+      flex: 0 0 auto;
+      padding: 8px 13px;
+      border: 1px solid #d9e2d5;
+      border-radius: 999px;
+      color: var(--green-800);
+      background: #f1f5ed;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .main-layout {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      align-items: start;
+      gap: 19px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: rgba(255,253,248,.93);
+      box-shadow: 0 8px 22px rgba(42,40,29,.055);
+    }
+    .people-panel { overflow: hidden; }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 18px 19px 15px;
+      color: var(--green-950);
+    }
+    .panel-heading svg { width: 23px; height: 23px; flex: 0 0 auto; }
+    .panel-heading h2 { margin: 0; font-size: 17px; }
+    .search-wrap { padding: 0 14px 13px; }
+    .search-box { position: relative; }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 17px;
+      height: 17px;
+      transform: translateY(-50%);
+      color: #7c8377;
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px 0 40px;
+      border: 1px solid #e5e0d6;
+      border-radius: 12px;
+      outline: none;
+      color: var(--ink);
+      background: #fffefa;
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search-box input:focus { border-color: #77937b; box-shadow: 0 0 0 3px rgba(32,84,58,.10); }
+    .people-list { display: grid; gap: 6px; padding: 0 12px 14px; }
+    .person-button {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: #30352f;
+      background: transparent;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 680;
+      transition: background .18s, color .18s, border-color .18s, transform .18s;
+    }
+    .person-button:hover { background: #f3f2e9; border-color: #e8e5d9; transform: translateX(2px); }
+    .person-button[aria-pressed="true"] {
+      color: #fff;
+      border-color: var(--red-900);
+      background: linear-gradient(110deg, var(--red-900), #a32126);
+      box-shadow: 0 5px 12px rgba(143,22,27,.16);
+    }
+    .person-button .person-label { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .person-dot {
+      width: 23px; height: 23px; flex: 0 0 auto;
+      display: grid; place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: .82;
+    }
+    .person-arrow { width: 16px; height: 16px; flex: 0 0 auto; opacity: .78; }
+    .no-results { padding: 12px 14px 18px; color: var(--muted); font-size: 13px; }
+
+    .gifts-panel { min-height: 390px; padding: 22px; }
+    .selected-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+    .selected-title { display: flex; align-items: center; gap: 12px; }
+    .gift-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border: 1px solid #e5d2ad; border-radius: 13px;
+      color: var(--red-900); background: #fbf2e2;
+    }
+    .gift-mark svg { width: 22px; height: 22px; }
+    .selected-title h2 { margin: 0; color: var(--green-950); font-size: 21px; letter-spacing: -.025em; }
+    .selected-title p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .selected-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 11px; border: 1px solid #eadcc2; border-radius: 999px;
+      color: #795a28; background: #fbf5e9; font-size: 11px; font-weight: 750;
+    }
+
+    .option-list { display: grid; gap: 12px; }
+    .option-card { overflow: hidden; border: 1px solid #ead9d0; border-radius: 14px; background: #fffdf9; }
+    .option-toggle {
+      width: 100%;
+      min-height: 48px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 15px;
+      border: 0;
+      color: #651c1c;
+      background: linear-gradient(90deg, #f7e9e4, #f4e4df);
+      text-align: left;
+      font-weight: 780;
+      font-size: 14px;
+    }
+    .option-toggle:hover { background: #f1dfd9; }
+    .option-toggle span { display: flex; align-items: center; gap: 9px; }
+    .option-toggle .chevron { width: 17px; height: 17px; flex: 0 0 auto; transition: transform .2s; }
+    .option-toggle[aria-expanded="false"] .chevron { transform: rotate(-90deg); }
+    .option-items { padding: 0 14px; }
+    .option-items[hidden] { display: none; }
+    .gift-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 2px;
+      border-top: 1px solid #eee8df;
+    }
+    .gift-item:first-child { border-top: 0; }
+    .gift-details { min-width: 0; }
+    .gift-name { margin: 0; color: #292d28; font-size: 15px; font-weight: 760; }
+    .gift-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .meta-chip {
+      padding: 3px 8px; border: 1px solid #e4eadf; border-radius: 999px;
+      color: #4d624d; background: #f0f4ec; font-size: 11px; line-height: 1.4;
+    }
+    .buy-button {
+      min-width: 148px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 13px;
+      border: 1px solid var(--red-900);
+      border-radius: 10px;
+      color: #fff;
+      background: linear-gradient(110deg, #8e151b, #a82026);
+      box-shadow: 0 4px 9px rgba(143,22,27,.12);
+      text-decoration: none;
+      font-size: 12px; font-weight: 800;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .buy-button:hover { transform: translateY(-1px); box-shadow: 0 7px 14px rgba(143,22,27,.19); background: #761116; }
+    .buy-button svg { width: 15px; height: 15px; flex: 0 0 auto; }
+    .missing-link { color: #8a6a35; font-size: 11px; font-weight: 650; }
+    .empty-state {
+      display: grid; place-items: center; min-height: 270px; padding: 30px;
+      border: 1px dashed #d8d7c8; border-radius: 16px; background: #faf9f1; text-align: center;
+    }
+    .empty-state .empty-icon {
+      width: 52px; height: 52px; display: grid; place-items: center; margin-bottom: 12px;
+      border-radius: 50%; color: var(--green-800); background: #eaf0e5; font-size: 24px;
+    }
+    .empty-state h3 { margin: 0 0 5px; color: var(--green-950); font-size: 17px; }
+    .empty-state p { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .help-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 17px;
+      margin-top: 22px;
+      padding: 18px 22px;
+      border: 1px solid #b9c9a8;
+      border-radius: 19px;
+      background: linear-gradient(105deg, #f2f4e8, #f8f7eb);
+      box-shadow: 0 7px 18px rgba(45,65,42,.06);
+    }
+    .help-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border: 2px solid #9a2c27; border-radius: 50%;
+      color: #8f161b; background: #fffaf1;
+      font-family: Georgia, serif; font-size: 28px; font-weight: 700;
+    }
+    .help-copy h2 { margin: 0; color: #273327; font-size: 17px; line-height: 1.3; }
+    .help-copy p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .help-action { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .help-button {
+      min-width: 176px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 17px; border: 1px solid var(--red-900); border-radius: 999px;
+      color: #fff; background: var(--red-900); text-decoration: none;
+      font-size: 13px; font-weight: 800; box-shadow: 0 5px 12px rgba(143,22,27,.13);
+      transition: background .18s, transform .18s;
+    }
+    .help-button:hover { background: #741116; transform: translateY(-1px); }
+    .help-caption { color: #5f625a; font-size: 11px; text-align: center; }
+    .footer-note { padding: 20px 0 0; color: #8a897e; text-align: center; font-size: 11px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 20;
+      max-width: calc(100vw - 32px);
+      padding: 12px 17px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px;
+      color: #fff; background: #253b2d; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+      font-size: 13px; opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 900px) {
+      .page-shell { padding: 18px 16px 28px; }
+      .hero { min-height: 205px; }
+      .main-layout { grid-template-columns: 1fr; }
+      .people-panel { padding-bottom: 2px; }
+      .people-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .gifts-panel { min-height: 0; }
+    }
+    @media (max-width: 580px) {
+      .page-shell { padding: 10px 10px 22px; }
+      .hero { min-height: 215px; padding: 38px 40px 34px; border-radius: 18px; }
+      .hero-tree { font-size: 28px; bottom: 16px; }
+      .hero-tree.left { left: 10px; }
+      .hero-tree.right { right: 10px; }
+      .lights { padding: 0 8px; }
+      .lights i { width: 7px; height: 11px; }
+      h1 { font-size: clamp(30px, 9vw, 39px); }
+      .hero-subtitle { max-width: 300px; margin: auto; font-size: 12px; }
+      .hero-rule { margin: 12px auto 8px; }
+      .intro-row { align-items: flex-start; margin: 19px 3px 13px; }
+      .intro-copy h2 { font-size: 16px; }
+      .intro-copy p { max-width: 245px; font-size: 11px; }
+      .participant-count { padding: 7px 9px; font-size: 10px; }
+      .panel { border-radius: 16px; }
+      .panel-heading { padding: 14px 14px 11px; }
+      .panel-heading h2 { font-size: 15px; }
+      .search-wrap { padding: 0 11px 11px; }
+      .people-list { gap: 5px; padding: 0 10px 12px; }
+      .person-button { min-height: 43px; padding: 8px 9px; font-size: 12px; }
+      .person-label { gap: 7px !important; }
+      .person-dot { width: 20px; height: 20px; font-size: 10px; }
+      .gifts-panel { padding: 15px 12px; }
+      .selected-heading { gap: 8px; margin-bottom: 13px; }
+      .selected-title { gap: 9px; }
+      .gift-mark { width: 36px; height: 36px; border-radius: 11px; }
+      .selected-title h2 { font-size: 17px; }
+      .selected-title p { font-size: 11px; }
+      .selected-badge { padding: 6px 8px; font-size: 10px; }
+      .option-list { gap: 9px; }
+      .option-toggle { min-height: 44px; padding: 10px 11px; font-size: 12px; }
+      .option-items { padding: 0 10px; }
+      .gift-item { align-items: flex-start; gap: 9px; padding: 12px 0; }
+      .gift-name { font-size: 13px; }
+      .meta-chip { font-size: 10px; }
+      .buy-button { min-width: 112px; padding: 9px 9px; font-size: 10px; gap: 5px; }
+      .buy-button svg { width: 13px; height: 13px; }
+      .missing-link { max-width: 108px; text-align: right; }
+      .help-card { grid-template-columns: auto 1fr; gap: 11px; margin-top: 15px; padding: 15px 13px; border-radius: 16px; }
+      .help-icon { width: 39px; height: 39px; font-size: 23px; }
+      .help-copy h2 { font-size: 14px; }
+      .help-copy p { font-size: 11px; }
+      .help-action { grid-column: 1 / -1; display: grid; justify-items: center; gap: 6px; padding-top: 2px; }
+      .help-button { width: 100%; max-width: 280px; min-height: 42px; font-size: 12px; }
+      .help-caption { font-size: 10px; }
+      .footer-note { font-size: 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="snow" id="snow" aria-hidden="true"></div>
+      <div class="hero-tree left" aria-hidden="true">🎄</div>
+      <div class="hero-tree right" aria-hidden="true">🎄</div>
+      <div class="hero-content">
+        <h1>Amigo Secreto de Natal <span>da Família Águia</span></h1>
+        <div class="hero-rule" aria-hidden="true">❄ ★ ❄</div>
+        <p class="hero-subtitle">Encontre o nome do seu amigo secreto e confira suas sugestões de presentes</p>
+      </div>
+      <div class="candy-strip" aria-hidden="true"></div>
+    </header>
+
+    <div class="intro-row">
+      <div class="intro-copy">
+        <h2>Lista de participantes</h2>
+        <p>Selecione um nome para visualizar as sugestões de presente</p>
+      </div>
+      <div class="participant-count" id="participantCount">15 participantes</div>
+    </div>
+
+    <main class="main-layout">
+      <aside class="panel people-panel" aria-label="Participantes">
+        <div class="panel-heading">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/>
+            <path d="M20.5 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <h2>Participantes</h2>
+        </div>
+        <div class="search-wrap">
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="searchInput" type="search" placeholder="Buscar participante..." autocomplete="off" aria-label="Buscar participante">
+          </label>
+        </div>
+        <nav class="people-list" id="peopleList" aria-label="Escolha uma pessoa"></nav>
+      </aside>
+
+      <section class="panel gifts-panel" id="giftPanel" aria-live="polite" aria-label="Sugestões de presente">
+        <div id="giftContent"></div>
+      </section>
+    </main>
+
+    <section class="help-card" aria-labelledby="helpTitle">
+      <div class="help-icon" aria-hidden="true">?</div>
+      <div class="help-copy">
+        <h2 id="helpTitle">Tire sua dúvida sobre o presente do seu amigo secreto.</h2>
+      </div>
+      <div class="help-action">
+        <a class="help-button" href="https://docs.google.com/forms/d/1s-j-M7RrqXysdGW50HwWHDdo7XRItAB6Za0qP-5nyyk/viewform?hl=pt-br" target="_blank" rel="noopener noreferrer" id="helpButton">
+          Enviar dúvida
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <span class="help-caption">Envie sua dúvida de maneira anônima.</span>
+      </div>
+    </section>
+
+    <p class="footer-note">Feito com carinho para o Natal da Família Águia.</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Dados extraídos da planilha "Amigo Secreto 2026 - Família Águia.xlsx".
+    const PARTICIPANTS = [{"name": "Angela", "groups": [{"name": "Sugestões de presente", "items": [{"name": "Salto alto quadrado", "url": "https://s.shopee.com.br/qlOoDO54O", "meta": [{"label": "Cor", "value": "Bege/Nude"}, {"label": "Número", "value": "38"}]}]}]}, {"name": "Carlinhos", "groups": [{"name": "Sugestões de presente", "items": [{"name": "Bota Coturno Masculino", "url": "https://s.shopee.com.br/1BOFCRNZLe", "meta": [{"label": "Cor", "value": "Preta"}, {"label": "Número", "value": "42"}]}]}]}, {"name": "Claudia", "groups": [{"name": "Opção 1", "items": [{"name": "Bolsa Tote Bag", "url": "https://s.shopee.com.br/8pniQ5A8W2", "meta": [{"label": "Cor", "value": "Aleatória"}]}, {"name": "Blusa Canoa Feminina", "url": "https://s.shopee.com.br/1BOHICgSUH", "meta": [{"label": "Cor", "value": "Multicolorido"}, {"label": "Tamanho", "value": "Único"}]}, {"name": "Camiseta Mosaico", "url": "https://s.shopee.com.br/4VejGfCy4Y", "meta": [{"label": "Cor", "value": "Azul"}, {"label": "Tamanho", "value": "GG"}]}]}]}, {"name": "Gerson", "groups": []}, {"name": "Guilherme", "groups": [{"name": "Opção 1", "items": [{"name": "Luminária de led", "url": "https://s.shopee.com.br/3VmC5C7LW5", "meta": [{"label": "Observações", "value": "1 PC"}]}, {"name": "Lixeira metal", "url": "https://s.shopee.com.br/7pvBFHwUDp", "meta": [{"label": "Observações", "value": "1 peça"}]}, {"name": "Guarda-chuva", "url": "https://s.shopee.com.br/1W17i4RHRQ", "meta": [{"label": "Observações", "value": "Preto"}]}]}]}, {"name": "Gustavo", "groups": []}, {"name": "Ingrid", "groups": [{"name": "Opção 1", "items": [{"name": "Ferro de passar - Oster", "url": "https://meli.la/2Qi9aJZ", "meta": [{"label": "Observação", "value": "127V"}]}]}, {"name": "Opção 2", "items": [{"name": "Ferro de passar - Oster", "url": "https://s.shopee.com.br/7VIJVl6AYu", "meta": [{"label": "Observação", "value": "127V"}]}]}]}, {"name": "Jorge", "groups": [{"name": "Opção 1", "items": [{"name": "Calça de sarja masculina", "url": "https://s.shopee.com.br/6AmxGwBO2S", "meta": [{"label": "Cor", "value": "Preta"}, {"label": "Número", "value": "52"}]}, {"name": "Meio social", "url": "https://s.shopee.com.br/AUvwQwXKtB", "meta": [{"label": "Cor", "value": "Preta"}]}]}]}, {"name": "Laís", "groups": []}, {"name": "Lígia", "groups": [{"name": "Opção 1", "items": [{"name": "Bolsa de mão", "url": "https://s.shopee.com.br/2qWTCPcfbc", "meta": [{"label": "Cor", "value": "Preta e branca"}]}]}, {"name": "Opção 2", "items": [{"name": "Bolsa de ombro ou transversal", "url": "https://s.shopee.com.br/7AfSMSXHd7", "meta": [{"label": "Cor", "value": "Preta"}]}]}]}, {"name": "Lucas", "groups": [{"name": "Opção 1", "items": [{"name": "Cafeteira Elétrica 15 Xícaras Elgin", "url": "https://meli.la/2Vv8Xq3", "meta": [{"label": "Observações", "value": "127V"}]}]}, {"name": "Opção 2", "items": [{"name": "Cafeteira Compacta 600ml Elgin", "url": "https://meli.la/2vWtgdx", "meta": [{"label": "Observações", "value": "127V"}]}]}, {"name": "Opção 3", "items": [{"name": "Cafeteira Elétrica 1.2L Telefunken Aromi", "url": "https://s.shopee.com.br/40iRH14dWP", "meta": [{"label": "Observações", "value": "110V"}]}]}]}, {"name": "Orlando", "groups": [{"name": "Opção 1", "items": [{"name": "Kit toalhas de banho", "url": "https://s.shopee.com.br/1qdwdspypo", "meta": [{"label": "Observação", "value": "Kit 3 toalhas sortidas"}]}, {"name": "Mix de castanhas", "url": "https://s.shopee.com.br/9KjxZoxnoJ", "meta": []}]}]}, {"name": "Thomas", "groups": [{"name": "Opção 1", "items": [{"name": "Regata masculina", "url": "https://s.shopee.com.br/7AfUU3xKbs", "meta": [{"label": "Cor", "value": "Preta"}, {"label": "Tamanho", "value": "G"}]}, {"name": "Capinha fosca", "url": "https://s.shopee.com.br/2LaEjENJsP", "meta": [{"label": "Observações", "value": "J1 - iPhone 16"}]}, {"name": "Pulseira para relógio", "url": "https://s.shopee.com.br/7VIKsmOMuC", "meta": [{"label": "Observações", "value": "1 unidade"}, {"label": "Cor", "value": "Verde escuro"}]}, {"name": "Carteira masculina couro", "url": "https://s.shopee.com.br/50azuDooWv", "meta": [{"label": "Cor", "value": "Preta"}]}]}]}, {"name": "Valéria", "groups": [{"name": "Opção 1", "items": [{"name": "Bolsa média", "url": "https://s.shopee.com.br/4Vehrakokl", "meta": [{"label": "Cor", "value": "Preta"}]}]}, {"name": "Opção 2", "items": [{"name": "Bolsa de mão", "url": "https://s.shopee.com.br/60TVeIOikK", "meta": [{"label": "Cor", "value": "Azul/Cinza"}]}]}]}, {"name": "Vera", "groups": [{"name": "Opção 1", "items": [{"name": "Ventilador de teto", "url": "https://s.shopee.com.br/AAJ4aexB0s", "meta": [{"label": "Observação", "value": "42cm"}]}, {"name": "Kit 6 toalhas de rosto", "url": "https://s.shopee.com.br/20xMrkcyPB", "meta": []}]}]}];
+
+    // Link do formulário anônimo de dúvidas (Google Forms).
+    const FORMULARIO_DUVIDAS_URL = "https://docs.google.com/forms/d/1s-j-M7RrqXysdGW50HwWHDdo7XRItAB6Za0qP-5nyyk/viewform?hl=pt-br";
+
+    const peopleList = document.getElementById("peopleList");
+    const giftContent = document.getElementById("giftContent");
+    const searchInput = document.getElementById("searchInput");
+    const participantCount = document.getElementById("participantCount");
+    const toast = document.getElementById("toast");
+    let selectedName = PARTICIPANTS[0]?.name || "";
+    let toastTimer;
+
+    const iconChevron = `<svg class="person-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>`;
+    const giftIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5V7Zm0 0h4.5A2.5 2.5 0 1 0 14 4.5V7Z"/></svg>`;
+    const cartIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M2 3h2l2.7 12.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L22 7H5"/></svg>`;
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function safeProductUrl(value) {
+      try {
+        const url = new URL(value);
+        return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function renderPeople() {
+      const query = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+      const filtered = PARTICIPANTS.filter(person => person.name.toLocaleLowerCase("pt-BR").includes(query));
+      participantCount.textContent = query
+        ? `${filtered.length} de ${PARTICIPANTS.length} participantes`
+        : `${PARTICIPANTS.length} participantes`;
+
+      peopleList.innerHTML = filtered.length
+        ? filtered.map(person => `
+          <button class="person-button" type="button"
+            data-person="${escapeHTML(person.name)}"
+            aria-pressed="${person.name === selectedName}">
+            <span class="person-label">
+              <span class="person-dot" aria-hidden="true">${escapeHTML(person.name.slice(0,1).toLocaleUpperCase("pt-BR"))}</span>
+              <span>${escapeHTML(person.name)}</span>
+            </span>
+            ${iconChevron}
+          </button>
+        `).join("")
+        : `<div class="no-results">Nenhum participante encontrado.</div>`;
+
+      peopleList.querySelectorAll("[data-person]").forEach(button => {
+        button.addEventListener("click", () => selectPerson(button.dataset.person));
+      });
+    }
+
+    function renderGiftContent() {
+      const person = PARTICIPANTS.find(entry => entry.name === selectedName);
+      if (!person) {
+        giftContent.innerHTML = `<div class="empty-state"><div class="empty-icon">✦</div><h3>Selecione um participante</h3><p>Escolha um nome na lista para visualizar as sugestões de presente.</p></div>`;
+        return;
+      }
+
+      const hasGifts = person.groups && person.groups.some(group => group.items && group.items.length);
+      let body = "";
+
+      if (!hasGifts) {
+        body = `
+          <div class="empty-state">
+            <div class="empty-icon">✦</div>
+            <h3>Nenhuma sugestão cadastrada ainda</h3>
+            <p>As sugestões de presente de ${escapeHTML(person.name)} ainda não foram adicionadas à lista.</p>
+          </div>`;
+      } else {
+        body = `<div class="option-list">
+          ${person.groups.map((group, index) => `
+            <section class="option-card">
+              <button class="option-toggle" type="button" aria-expanded="${index === 0 ? "true" : "false"}">
+                <span><span aria-hidden="true">›</span>${escapeHTML(group.name)}</span>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="option-items" ${index === 0 ? "" : "hidden"}>
+                ${group.items.map(item => {
+                  const href = safeProductUrl(item.url);
+                  const meta = (item.meta || []).map(detail => `
+                    <span class="meta-chip">${escapeHTML(detail.label)}: ${escapeHTML(detail.value)}</span>
+                  `).join("");
+                  return `
+                    <article class="gift-item">
+                      <div class="gift-details">
+                        <h3 class="gift-name">${escapeHTML(item.name)}</h3>
+                        ${meta ? `<div class="gift-meta">${meta}</div>` : ""}
+                      </div>
+                      ${href
+                        ? `<a class="buy-button" href="${escapeHTML(href)}" target="_blank" rel="noopener noreferrer">${cartIcon}<span>Compre aqui</span><span aria-hidden="true">↗</span></a>`
+                        : `<span class="missing-link">Link não informado</span>`}
+                    </article>`;
+                }).join("")}
+              </div>
+            </section>
+          `).join("")}
+        </div>`;
+      }
+
+      giftContent.innerHTML = `
+        <div class="selected-heading">
+          <div class="selected-title">
+            <span class="gift-mark">${giftIcon}</span>
+            <div>
+              <h2>Presentes de ${escapeHTML(person.name)}</h2>
+              <p>Confira as opções e os detalhes de cada sugestão.</p>
+            </div>
+          </div>
+          <span class="selected-badge">✦ Lista de presentes</span>
+        </div>
+        ${body}
+      `;
+
+      giftContent.querySelectorAll(".option-toggle").forEach(button => {
+        button.addEventListener("click", () => {
+          const expanded = button.getAttribute("aria-expanded") === "true";
+          button.setAttribute("aria-expanded", String(!expanded));
+          button.nextElementSibling.hidden = expanded;
+        });
+      });
+    }
+
+    function selectPerson(name) {
+      selectedName = name;
+      renderPeople();
+      renderGiftContent();
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        document.getElementById("giftPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    searchInput.addEventListener("input", renderPeople);
+
+    document.getElementById("helpButton").addEventListener("click", event => {
+      event.preventDefault();
+      if (FORMULARIO_DUVIDAS_URL.trim()) {
+        const url = safeProductUrl(FORMULARIO_DUVIDAS_URL.trim());
+        if (url) window.open(url, "_blank", "noopener,noreferrer");
+        else showToast("O endereço do formulário não parece ser válido.");
+      } else {
+        showToast("O link do formulário anônimo ainda precisa ser configurado.");
+      }
+    });
+
+    // Neve do cabeçalho
+    (function makeSnow() {
+      const box = document.getElementById("snow");
+      if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const glyphs = ["❄", "❅", "•", "❆"];
+      for (let i = 0; i < 28; i++) {
+        const flake = document.createElement("span");
+        flake.textContent = glyphs[i % glyphs.length];
+        flake.style.left = (Math.random() * 100).toFixed(1) + "%";
+        flake.style.fontSize = (8 + Math.random() * 12).toFixed(0) + "px";
+        flake.style.animationDuration = (6 + Math.random() * 7).toFixed(1) + "s";
+        flake.style.animationDelay = (-Math.random() * 12).toFixed(1) + "s";
+        flake.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        box.appendChild(flake);
+      }
+    })();
+
+    renderPeople();
+    renderGiftContent();
+  </script>
+</body>
+</html>
